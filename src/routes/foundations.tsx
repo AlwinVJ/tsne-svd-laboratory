@@ -480,7 +480,7 @@ function Foundations() {
           </div>
 
           {/* Master-Detail Layout */}
-          <div className="mt-10 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
+          <div className="mt-10 grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)]">
             {/* Concept Navigation Sidebar */}
             <nav
               aria-label="Foundations list"

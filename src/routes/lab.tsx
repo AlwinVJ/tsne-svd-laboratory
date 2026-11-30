@@ -559,7 +559,7 @@ function LabPage() {
         </div>
 
         {/* Viewports & Controls */}
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_20rem]">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)_22rem]">
           {/* Viewport 1: High-D Original Data */}
           <div className="border border-border bg-card/40 p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between pb-3 border-b border-border text-xs font-mono text-muted-foreground">
@@ -788,7 +788,7 @@ function LabPage() {
             </div>
             <div className="flex aspect-square items-center justify-center p-2 overflow-auto">
               <div
-                className="grid gap-1 w-full h-full max-w-[260px] max-h-[260px]"
+                className="grid gap-1 w-full h-full max-w-[340px] max-h-[340px]"
                 style={{
                   gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`,
                   gridTemplateRows: `repeat(${m}, minmax(0, 1fr))`,
@@ -828,7 +828,7 @@ function LabPage() {
             </div>
             <div className="flex aspect-square items-center justify-center p-2 overflow-auto">
               <div
-                className="grid gap-1 w-full h-full max-w-[260px] max-h-[260px]"
+                className="grid gap-1 w-full h-full max-w-[340px] max-h-[340px]"
                 style={{
                   gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`,
                   gridTemplateRows: `repeat(${m}, minmax(0, 1fr))`,
@@ -868,7 +868,7 @@ function LabPage() {
             </div>
             <div className="flex aspect-square items-center justify-center p-2 overflow-auto">
               <div
-                className="grid gap-1 w-full h-full max-w-[260px] max-h-[260px]"
+                className="grid gap-1 w-full h-full max-w-[340px] max-h-[340px]"
                 style={{
                   gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`,
                   gridTemplateRows: `repeat(${m}, minmax(0, 1fr))`,

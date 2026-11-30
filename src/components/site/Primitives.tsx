@@ -2,7 +2,11 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)}>{children}</div>;
+  return (
+    <div className={cn("mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12", className)}>
+      {children}
+    </div>
+  );
 }
 
 export function Section({
@@ -53,7 +57,7 @@ export function SectionHeader({
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2 className="mt-3 text-4xl leading-tight sm:text-5xl">{title}</h2>
         {intro && (
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">{intro}</p>
         )}
       </div>
     </header>

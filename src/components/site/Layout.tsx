@@ -55,7 +55,7 @@ export function SiteHeader() {
       </Container>
       {open && (
         <nav aria-label="Mobile" className="border-t border-border lg:hidden">
-          <ul className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
+          <ul className="mx-auto max-w-[1440px] px-5 py-3 sm:px-8 lg:px-12">
             {NAV.map((n) => (
               <li key={n.to}>
                 <Link
