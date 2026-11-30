@@ -71,43 +71,72 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Structure & Similarity — t-SNE and SVD" },
-      {
-        name: "description",
-        content:
-          "A mathematical learning environment for t-SNE and Singular Value Decomposition, from intuition to implementation.",
-      },
-      { name: "author", content: "Structure & Similarity" },
-      { property: "og:title", content: "Structure & Similarity — t-SNE and SVD" },
-      {
-        property: "og:description",
-        content:
-          "A mathematical learning environment for t-SNE and Singular Value Decomposition, from intuition to implementation.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-    ],
-  }),
+  head: () => {
+    const base = import.meta.env.BASE_URL.endsWith("/")
+      ? import.meta.env.BASE_URL
+      : `${import.meta.env.BASE_URL}/`;
+
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: "Structure & Similarity — t-SNE and SVD" },
+        {
+          name: "description",
+          content:
+            "A mathematical learning environment for t-SNE and Singular Value Decomposition, from intuition to implementation.",
+        },
+        { name: "author", content: "Structure & Similarity" },
+        { name: "theme-color", content: "#2C1F33" },
+        { name: "msapplication-TileColor", content: "#2C1F33" },
+        { property: "og:title", content: "Structure & Similarity — t-SNE and SVD" },
+        {
+          property: "og:description",
+          content:
+            "A mathematical learning environment for t-SNE and Singular Value Decomposition, from intuition to implementation.",
+        },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [
+        {
+          rel: "stylesheet",
+          href: appCss,
+        },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
+        },
+        // Modern SVG vector icon with cache-busting
+        { rel: "icon", href: `${base}favicon.svg?v=20261130`, type: "image/svg+xml" },
+        // Standard PNG icons
+        {
+          rel: "icon",
+          href: `${base}favicon-32x32.png?v=20261130`,
+          type: "image/png",
+          sizes: "32x32",
+        },
+        {
+          rel: "icon",
+          href: `${base}favicon-16x16.png?v=20261130`,
+          type: "image/png",
+          sizes: "16x16",
+        },
+        // Apple Touch Icon
+        {
+          rel: "apple-touch-icon",
+          href: `${base}apple-touch-icon.png?v=20261130`,
+          sizes: "180x180",
+        },
+        // Legacy ICO fallback
+        { rel: "alternate icon", href: `${base}favicon.ico?v=20261130`, type: "image/x-icon" },
+        // Web Application Manifest
+        { rel: "manifest", href: `${base}site.webmanifest` },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
