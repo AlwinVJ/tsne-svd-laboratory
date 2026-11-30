@@ -1,6 +1,7 @@
 # Project Architecture & Baseline Audit
 
 ## 1. System Architecture
+
 - **Framework**: TanStack Start (v1.168.61) with React 19 (v19.2.0)
 - **Routing**: TanStack Router (v1.170.42), file-based routing (`src/routes/__root.tsx`, `index.tsx`, `foundations.tsx`, `tsne.tsx`, `svd.tsx`, `lab.tsx`, `comparison.tsx`)
 - **Build System**: Vite 8.1.7 with `@tanstack/react-start/plugin/vite` static pre-rendering crawler
@@ -11,6 +12,7 @@
 - **Deployment**: GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`)
 
 ## 2. Baseline Status
+
 - **TypeScript**: 0 errors (`npm run typecheck` passed clean)
 - **Test Suite**: 8 tests passed across 2 test files (`npm test` passed clean)
 - **Linting**: 0 errors, 6 standard fast-refresh component warnings (`npm run lint` passed clean)

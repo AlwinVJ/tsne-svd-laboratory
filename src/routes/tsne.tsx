@@ -820,7 +820,13 @@ function TSNEPage() {
                   </div>
                 </div>
                 <p className="mt-3 text-xs text-muted-foreground">
-                  <strong className="text-gold">Vector Direction Note:</strong> In gradient descent, updating via <Tex expr="\mathbf{y}_i \leftarrow \mathbf{y}_i - \eta \frac{\partial C}{\partial \mathbf{y}_i}" /> negates the displacement vector <Tex expr="(\mathbf{y}_i - \mathbf{y}_j)" /> into <Tex expr="(\mathbf{y}_j - \mathbf{y}_i)" /> for the attractive term, directly pulling particle <Tex expr="\mathbf{y}_i" /> toward neighbour <Tex expr="\mathbf{y}_j" />.
+                  <strong className="text-gold">Vector Direction Note:</strong> In gradient descent,
+                  updating via{" "}
+                  <Tex expr="\mathbf{y}_i \leftarrow \mathbf{y}_i - \eta \frac{\partial C}{\partial \mathbf{y}_i}" />{" "}
+                  negates the displacement vector <Tex expr="(\mathbf{y}_i - \mathbf{y}_j)" /> into{" "}
+                  <Tex expr="(\mathbf{y}_j - \mathbf{y}_i)" /> for the attractive term, directly
+                  pulling particle <Tex expr="\mathbf{y}_i" /> toward neighbour{" "}
+                  <Tex expr="\mathbf{y}_j" />.
                 </p>
               </div>
             </div>

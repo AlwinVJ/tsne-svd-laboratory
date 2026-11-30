@@ -557,9 +557,17 @@ function SVDPage() {
                   <Tex expr="\mathbf{v}_1^{\top}\mathbf{v}_2 = \frac{1}{6}(1 - 1 + 0) = 0" />.
                 </p>
                 <div className="border-t border-border/60 pt-3 mt-2">
-                  <span className="font-mono text-xs text-gold">FULL SVD NULL SPACE COMPLETION:</span>
+                  <span className="font-mono text-xs text-gold">
+                    FULL SVD NULL SPACE COMPLETION:
+                  </span>
                   <p className="text-xs text-muted-foreground mt-1">
-                    To complete the full <Tex expr="3 \times 3" /> orthogonal matrix <Tex expr="V" />, the third vector <Tex expr="\mathbf{v}_3" /> spans the null space <Tex expr="\mathrm{null}(A)" /> where <Tex expr="A\mathbf{v}_3 = \mathbf{0}" />. Computing the unit normal orthogonal to both <Tex expr="\mathbf{v}_1" /> and <Tex expr="\mathbf{v}_2" /> yields <Tex expr="\mathbf{v}_3 = \frac{1}{3}\begin{bmatrix} 2 & -2 & -1 \end{bmatrix}^{\top}" />, with associated singular value <Tex expr="\sigma_3 = 0" />.
+                    To complete the full <Tex expr="3 \times 3" /> orthogonal matrix{" "}
+                    <Tex expr="V" />, the third vector <Tex expr="\mathbf{v}_3" /> spans the null
+                    space <Tex expr="\mathrm{null}(A)" /> where{" "}
+                    <Tex expr="A\mathbf{v}_3 = \mathbf{0}" />. Computing the unit normal orthogonal
+                    to both <Tex expr="\mathbf{v}_1" /> and <Tex expr="\mathbf{v}_2" /> yields{" "}
+                    <Tex expr="\mathbf{v}_3 = \frac{1}{3}\begin{bmatrix} 2 & -2 & -1 \end{bmatrix}^{\top}" />
+                    , with associated singular value <Tex expr="\sigma_3 = 0" />.
                   </p>
                 </div>
               </div>
