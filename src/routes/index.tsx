@@ -2,13 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { HeroArt } from "@/components/site/HeroArt";
 import { MatrixGlyph, ScatterGlyph } from "@/components/site/Glyphs";
-import {
-  Container,
-  Eyebrow,
-  PlaceholderTag,
-  Section,
-  SectionHeader,
-} from "@/components/site/Primitives";
+import { Container, Eyebrow, Section, SectionHeader } from "@/components/site/Primitives";
 import { Tex } from "@/components/site/Math";
 import { pageHead } from "@/lib/seo";
 
@@ -22,11 +16,41 @@ export const Route = createFileRoute("/")({
 });
 
 const apps = [
-  { t: "Visualising high-dimensional datasets", algo: "t-SNE", g: "s" },
-  { t: "Exploring clusters in machine learning datasets", algo: "t-SNE", g: "s" },
-  { t: "Image compression", algo: "SVD", g: "m" },
-  { t: "Recommender systems via matrix factorisation", algo: "SVD", g: "m" },
-  { t: "Noise reduction with low-rank approximation", algo: "SVD", g: "m" },
+  {
+    t: "Visualising high-dimensional datasets",
+    algo: "t-SNE",
+    g: "s",
+    desc: "Unrolls curved manifold geometry in single-cell transcriptomics, text embeddings, and convolutional features.",
+    link: "/tsne",
+  },
+  {
+    t: "Exploring clusters in machine learning datasets",
+    algo: "t-SNE",
+    g: "s",
+    desc: "Interactive particle optimization bench demonstrating neighborhood preservation under Student's t heavy-tail kernel.",
+    link: "/lab",
+  },
+  {
+    t: "Image compression via low-rank approximation",
+    algo: "SVD",
+    g: "m",
+    desc: "Reconstructs matrices via dyadic outer product sums, storing k(m + n + 1) numbers with bounded Frobenius error.",
+    link: "/svd",
+  },
+  {
+    t: "Recommender systems via matrix factorisation",
+    algo: "SVD",
+    g: "m",
+    desc: "Decomposes sparse user-item interaction matrices into latent preference concepts (Netflix Prize architecture).",
+    link: "/svd",
+  },
+  {
+    t: "Noise attenuation & spectral denoising",
+    algo: "SVD",
+    g: "m",
+    desc: "Truncates trailing singular values beneath the scree plot noise floor while retaining 95%+ of true signal energy.",
+    link: "/lab",
+  },
 ] as const;
 
 function Home() {
@@ -82,7 +106,7 @@ function Home() {
               </p>
               <h2 className="mt-2 text-2xl">t-SNE</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Matches neighbourhood probabilities between spaces.
+                Matches neighbourhood probabilities between high and low dimensions.
               </p>
             </div>
             <div className="surface-gold p-6">
@@ -99,34 +123,52 @@ function Home() {
 
       <Section>
         <SectionHeader index="§ 01" eyebrow="Course map" title="From intuition to implementation" />
-        <ol className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-5">
           {[
             {
               to: "/foundations",
               n: "I",
               t: "Mathematical Foundations",
-              d: "Only the prerequisites each algorithm needs.",
+              d: "Rigorous prerequisites, formulas, and step-by-step numerical examples.",
             },
-            { to: "/tsne", n: "II", t: "t-SNE", d: "Probabilities, perplexity, KL divergence." },
-            { to: "/svd", n: "III", t: "SVD", d: "Factorisation, singular values, low rank." },
+            {
+              to: "/tsne",
+              n: "II",
+              t: "t-SNE Curriculum",
+              d: "Probabilities, perplexity search, KL divergence, and gradient derivation.",
+            },
+            {
+              to: "/svd",
+              n: "III",
+              t: "SVD Curriculum",
+              d: "Factorisation, singular spectrum, dyadic expansion, and Eckart–Young.",
+            },
             {
               to: "/lab",
               n: "IV",
               t: "Visual Laboratory",
-              d: "Interactive experiments for both methods.",
+              d: "Live client-side t-SNE optimization and real-time SVD matrix reconstruction.",
+            },
+            {
+              to: "/comparison",
+              n: "V",
+              t: "Comparative Synthesis",
+              d: "Side-by-side technical matrix, interactive decision tree, and hybrid pipeline.",
             },
           ].map((s) => (
             <li key={s.to} className="bg-violet">
               <Link
                 to={s.to}
-                className="group block h-full p-8 transition-colors hover:bg-violet-soft"
+                className="group flex flex-col justify-between h-full p-6 transition-colors hover:bg-violet-soft"
               >
-                <span className="font-serif text-4xl text-gold">{s.n}</span>
-                <h3 className="mt-6 text-xl">{s.t}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
+                <div>
+                  <span className="font-serif text-3xl text-gold">{s.n}</span>
+                  <h3 className="mt-4 text-lg font-medium">{s.t}</h3>
+                  <p className="mt-2 text-xs text-muted-foreground">{s.d}</p>
+                </div>
                 <ArrowRight
                   className="mt-6 text-gold transition-transform group-hover:translate-x-1"
-                  size={18}
+                  size={16}
                 />
               </Link>
             </li>
@@ -137,25 +179,35 @@ function Home() {
       <Section id="applications" tone="deep">
         <SectionHeader
           index="§ 02"
-          eyebrow="Applications"
-          title="Where these ideas are used"
-          intro="A gallery of application studies, each to be illustrated and explained in later phases."
+          eyebrow="Real-World Engineering"
+          title="Practical Applications in Modern Machine Learning"
+          intro="How neighborhood probability embedding and spectral matrix factorisation power production data science."
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {apps.map((a, i) => (
             <article
               key={a.t}
-              className={`min-w-0 border border-border ${i === 0 ? "lg:col-span-2" : ""}`}
+              className={`min-w-0 border border-border flex flex-col justify-between ${
+                i === 0 ? "lg:col-span-2" : ""
+              }`}
             >
-              <div className="flex h-44 items-center justify-center border-b border-border text-gold hatch">
-                {a.g === "s" ? <ScatterGlyph size={110} /> : <MatrixGlyph size={90} />}
-              </div>
-              <div className="p-6">
-                <p className="font-mono text-xs uppercase tracking-widest text-gold">{a.algo}</p>
-                <h3 className="mt-2 text-xl">{a.t}</h3>
-                <div className="mt-4">
-                  <PlaceholderTag label="Case study pending" />
+              <div>
+                <div className="flex h-40 items-center justify-center border-b border-border text-gold hatch">
+                  {a.g === "s" ? <ScatterGlyph size={100} /> : <MatrixGlyph size={80} />}
                 </div>
+                <div className="p-6">
+                  <p className="font-mono text-xs uppercase tracking-widest text-gold">{a.algo}</p>
+                  <h3 className="mt-2 text-xl">{a.t}</h3>
+                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{a.desc}</p>
+                </div>
+              </div>
+              <div className="px-6 pb-6 pt-2">
+                <Link
+                  to={a.link}
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-gold hover:underline"
+                >
+                  Explore in curriculum <ArrowRight size={13} />
+                </Link>
               </div>
             </article>
           ))}
